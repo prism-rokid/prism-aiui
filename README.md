@@ -64,10 +64,9 @@ latest conversations) from the widget picker.
 > [Restrictions](#restrictions).
 
 ### Dev loop
-**Glasses develop — CLI install over a data cable (currently recommended)** —
-   the panel is not yet on the agent store, and there is no prebuilt
-   package to download: the install always builds from the full source of
-   this repository. You need the glasses' USB
+**Glasses development using the CLI** — [GitHub Releases](https://github.com/prism-rokid/prism-aiui/releases) provides the prebuilt AIX package for personal use on developer devices. It uses the device account and contains no debug credentials. To bind a local debug build to your Prism Hub account, build from source as follows.
+
+   You need the glasses' USB
    data cable and a desktop already signed in to Prism Hub (step 1).
    Connect the glasses to this computer (authorize ADB debugging when
    prompted), then clone the source and run:
@@ -144,9 +143,8 @@ Claude Code、Hermes、OpenClaw……）。面板用宿主管理的 Open Service
 
 ## 贡献与二次开发
 
-- **眼镜端开发——数据线 CLI 安装（当前推荐）**：面板尚未上架智能体商店，
-   也没有可下载的预编译包——安装始终从本仓库的完整源码构建。你
-   需要：眼镜配套数据线、已在桌面端登录 Prism Hub 的电脑（见第 1 步）。
+- **眼镜端本地调试**　[GitHub Releases](https://github.com/prism-rokid/prism-aiui/releases) 提供个人开发设备使用的 AIX 安装包。安装包使用设备账号，不包含本地调试凭据。如需将调试包绑定到本机 Prism Hub 账号，可按下方步骤从源码构建。
+   请准备眼镜配套数据线和已登录 Prism Hub 的电脑。
    用数据线将眼镜连接到电脑（提示时授权 ADB 调试），然后克隆源码并执行：
 
    ```bash

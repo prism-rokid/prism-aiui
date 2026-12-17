@@ -1075,7 +1075,7 @@ test('menu surfaces use navigation layers, cyclic focus, and intercepted back le
   const touchpadReleaseStart = keyUpHandler.indexOf('if (isConfirmKey(event.code)');
   const menuBackHandler = keyUpHandler.slice(backStart, touchpadReleaseStart);
 
-  assert.match(page, /<view class="\{\{surface === 'inbox' \? 'prism-menu prism-menu-hidden' : menuClass\}\}" role="navigation">/);
+  assert.match(page, /<view class="\{\{surface === 'inbox' \|\| surface === 'queue' \|\| surface === 'queueActions' \? 'prism-menu prism-menu-hidden' : menuClass\}\}" role="navigation">/);
   assert.doesNotMatch(page, /<view[^>]*prism-menu[^>]*ink:if/);
   assert.match(page, /\.prism-menu-hidden\s*\{[^}]*display:\s*none/s);
   assert.match(page, /openMenu\(\)[\s\S]*menuVisible:\s*true/);
@@ -1101,7 +1101,7 @@ test('inbox surface conditionally mounts its surrounding chrome', async () => {
   const page = await readPageBundle();
 
   assert.match(page, /<view class="prism-main-topbar" ink:if="\{\{surface !== 'inbox'\}\}">/);
-  assert.match(page, /<view class="\{\{surface === 'inbox' \? 'prism-menu prism-menu-hidden' : menuClass\}\}" role="navigation">/);
+  assert.match(page, /<view class="\{\{surface === 'inbox' \|\| surface === 'queue' \|\| surface === 'queueActions' \? 'prism-menu prism-menu-hidden' : menuClass\}\}" role="navigation">/);
   assert.match(page, /<view[^>]*prism-main-topbar[^>]*ink:if/);
 });
 

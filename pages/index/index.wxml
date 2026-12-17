@@ -131,13 +131,20 @@
         </view>
       </view>
 
+      <view class="prism-queue-panel" ink:if="{{surface === 'queue' || surface === 'queueActions'}}">
+        <text class="prism-control-title">{{surface === 'queue' ? queueTitle : queueSelectedText}}</text>
+        <scroll-view scroll-y="true" class="prism-queue-list" scroll-into-view="{{'queue-row-' + focusIndex}}">
+          <button ink:for="{{surface === 'queue' ? queueRows : queueActions}}" ink:key="id" id="queue-row-{{item.idx}}" tabindex="0" class="{{item.className}}" disabled="{{item.disabled}}" data-index="{{item.idx}}" data-id="{{item.id}}" bindtap="handleQueueTap">{{item.label}}</button>
+        </scroll-view>
+      </view>
       <view class="prism-bottom-stack">
+        <button class="prism-queue-summary" ink:if="{{surface === 'main' && queueCount > 0}}" bindtap="openQueue">{{queueSummary}}</button>
         <view class="prism-draft" ink:if="{{draftText || listening || recognizing}}">
           <text ink:if="{{draftText}}">{{draftText}}</text>
           <text class="prism-muted" ink:else>{{voiceHint}}</text>
         </view>
 
-        <view class="{{surface === 'inbox' ? 'prism-menu prism-menu-hidden' : menuClass}}" role="navigation">
+        <view class="{{surface === 'inbox' || surface === 'queue' || surface === 'queueActions' ? 'prism-menu prism-menu-hidden' : menuClass}}" role="navigation">
           <block ink:if="{{surface === 'voice'}}">
             <!-- Keep the existing stop-menu gesture and focus behavior. -->
             <view ink:for="{{menuButtons}}" ink:key="id" data-index="{{item.idx}}" class="{{item.className}}" bindtap="handleMenuTap">

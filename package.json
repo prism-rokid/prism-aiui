@@ -1,6 +1,6 @@
 {
   "name": "rokid-prism-aiui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Rokid Glasses AIUI primitives for Prism remote agents.",
   "main": "app.js",

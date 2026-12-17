@@ -18,6 +18,7 @@ import { createMenuMethods } from '../../lib/prism-page-menu.js';
 import { createVoiceMethods } from '../../lib/prism-page-voice.js';
 import { questionMethods } from '../../lib/prism-page-question.js';
 import { planReviewMethods } from '../../lib/prism-plan-review.js';
+import { queueMethods } from '../../lib/prism-page-queue.js';
 import { inputMethods } from '../../lib/prism-page-input.js';
 
 // The page is assembled from method groups; see lib/prism-page-*.js. This
@@ -35,6 +36,7 @@ export default {
   ...menuMethods,
   ...voiceMethods,
   ...inputMethods,
+  ...queueMethods,
   ...questionMethods,
   ...planReviewMethods,
 
@@ -60,6 +62,7 @@ export default {
     inboxFocusedItem: null,
     inboxAvatarLayers: [],
     inboxMotion: false,
+    queueCount: 0, queueTitle: '', queueSummary: '', queueRows: [], queueActions: [], queueSelectedText: '',
     controlItems: [],
     controlScope: '',
     currentModelId: '',
@@ -259,6 +262,7 @@ export default {
   onUnload() {
     this._chatScrollRequest = null;
     this._pageActive = false;
+    clearTimeout(this._queueOperation?.timer);
     trace('page.unload.start', {
       surface: this.data.surface,
       selectedHostId: this.data.selectedHostId,

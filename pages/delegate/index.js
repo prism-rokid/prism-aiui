@@ -92,7 +92,9 @@ export default {
           this.setData({ ...stepData(2, ''), stepTitle: t('delegate.verifying') });
         } else {
           this._delegateTarget = detail;
-          this.setData(stepData(3, ''));
+          this.setData(detail.submission?.queuePending
+            ? { ...stepData(2, t('delegate.queueHint')), stepTitle: t('delegate.waitingConfirmation') }
+            : stepData(3, ''));
         }
         void this.startReplyWatch(detail, verifyDelivery);
         break;
@@ -135,6 +137,12 @@ export default {
       this._watcher = watchAgentReply(this._api, {
         ...target,
         minCreatedAt: sinceTs,
+        onQueueState: (state) => {
+          if (this._destroyed) return;
+          target.queueState = state;
+          this.setData(state === 'replying' ? stepData(3, '')
+            : { ...stepData(2, t('delegate.queueHint')), stepTitle: t(`delegate.${state}`) });
+        },
         onText: (text) => {
           if (!this._destroyed) this.setData({ stepContent: text });
         },
@@ -142,7 +150,9 @@ export default {
           if (!this._destroyed) this.setData(stepData(4, text));
         },
         onError: (message) => {
-          if (!this._destroyed) this.setData({ stepTitle: t('delegate.sent') });
+          if (!this._destroyed && (!target.queueState || target.queueState === 'replying')) {
+            this.setData({ stepTitle: t('delegate.sent') });
+          }
           console.warn('[PrismDelegate] reply watch failed', message);
         }
       });

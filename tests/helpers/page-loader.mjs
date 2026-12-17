@@ -24,6 +24,7 @@ import { createMenuMethods } from '../../lib/prism-page-menu.js';
 import { createVoiceMethods } from '../../lib/prism-page-voice.js';
 import { questionMethods } from '../../lib/prism-page-question.js';
 import { planReviewMethods } from '../../lib/prism-plan-review.js';
+import { queueMethods } from '../../lib/prism-page-queue.js';
 import { inputMethods } from '../../lib/prism-page-input.js';
 
 export const pageJsUrl = new URL('../../pages/index/index.js', import.meta.url);
@@ -34,7 +35,7 @@ const libUrls = [
   'prism-inbox-model.js', 'prism-surfaces.js', 'prism-gesture.js',
   'prism-page-boot.js', 'prism-page-sync.js', 'prism-page-stream.js',
   'prism-page-menu.js', 'prism-page-voice.js', 'prism-page-input.js',
-  'prism-page-question.js', 'prism-plan-review.js', 'prism-question.js', 'prism-i18n.js'
+  'prism-page-question.js', 'prism-page-queue.js', 'prism-plan-review.js', 'prism-question.js', 'prism-i18n.js'
 ].map((name) => new URL(`../../lib/${name}`, import.meta.url));
 const packUrls = ['zh-CN'].map((name) => new URL(`../../lib/i18n/${name}.js`, import.meta.url));
 
@@ -60,6 +61,7 @@ export async function evaluatePageConfig(wxOverrides = {}, RecognitionClass = cl
     .replace(/^import .*;\s*$/gm, '')
     .replace('export default {', 'const pageConfig = {');
   const inject = {
+    queueMethods,
     wx: {
       setBackgroundColor() {},
       exitMiniProgram() {},

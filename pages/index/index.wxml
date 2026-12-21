@@ -22,7 +22,8 @@
       </view>
 
       <view class="prism-plan" ink:if="{{planVisible}}">
-        <text>{{text.chat.planPrefix}}{{planText}}</text>
+        <text ink:if="{{runStatusText}}">{{runStatusText}}</text>
+        <text ink:else>{{text.chat.planPrefix}}{{planText}}</text>
       </view>
 
       <view class="{{chatClass}}">
@@ -53,7 +54,7 @@
                 font-size="15"
               ></streamdown>
             </view>
-            <view class="prism-processing" ink:if="{{isRunning}}">
+            <view class="prism-processing" ink:if="{{isRunning && !runStatusText}}">
               <text class="prism-spinner">·</text>
               <text>{{runSummary || text.chat.agentReplying}}</text>
             </view>

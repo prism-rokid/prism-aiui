@@ -235,3 +235,48 @@ test('a Codex receipt error checks fresh conversation history without resending 
     sinceTs: startedAt, timeoutMs: 20, pollMs: 20
   }), null);
 });
+
+test('continuation-only delegation allows reuse but rejects new and mismatched fallback drafts', async () => {
+  const agent = { ...codex, capabilities: { can_open_draft: false } };
+  for (const id of ['api-old', 'read-only', 'missing', '']) {
+    const { writes, terminal } = await run('检查接口', {
+      agents: [agent, claude],
+      index: (_, plugin) => plugin === 'codex'
+        ? [apiThread, { ...apiThread, conversation_id: 'read-only', metadata: { can_send: 'false' } }]
+        : [apiThread],
+      model: prompt => {
+        assert.equal(prompt.agents[0].can_create_chat, false);
+        assert.deepEqual(prompt.projects[0].agent_keys, ['work::claudecode']);
+        assert.ok(!prompt.conversations.some(item => item.conversation_id === 'read-only'));
+        return { action: id ? 'reuse' : 'new', agent_key: 'work::codex', conversation_id: id,
+          project_key: id ? '' : prompt.projects[0].project_key };
+      }
+    });
+    if (id === 'api-old') {
+      assert.deepEqual(writes.map(write => write[0]), ['send']);
+    } else {
+      assert.deepEqual(writes, []);
+      assert.equal(terminal.detail.code, 'projectUnavailable');
+    }
+  }
+});
+
+test('uncertain draft delivery reaches the delegate card without a second write', async () => {
+  const { writes, terminal } = await run('检查接口', {
+    model: prompt => ({ action: 'new', agent_key: 'work::codex', project_key: prompt.projects[0].project_key }),
+    startError: Object.assign(new Error('delivery unknown'), { code: 'delivery_indeterminate' })
+  });
+  assert.deepEqual(writes.map(write => write[0]), ['open', 'start']);
+  assert.equal(terminal.phase, 'unconfirmed');
+});
+
+test('a continuation-only thread remains selectable beyond the global recency limit', async () => {
+  const { writes } = await run('继续检查接口', {
+    agents: [codex, { ...claude, can_open_draft: false }],
+    index: (_, plugin) => plugin === 'codex'
+      ? Array.from({ length: 12 }, (_, id) => ({ ...panelThread, conversation_id: String(id) }))
+      : [apiThread],
+    model: prompt => ({ action: 'reuse', ...prompt.conversations.find(item => item.agent_key === 'work::claudecode') })
+  });
+  assert.deepEqual(writes[0].slice(0, 4), ['send', 'work', 'claudecode', 'api-old']);
+});

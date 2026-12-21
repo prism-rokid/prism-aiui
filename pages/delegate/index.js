@@ -99,6 +99,10 @@ export default {
         void this.startReplyWatch(detail, verifyDelivery);
         break;
       }
+      case 'unconfirmed':
+        this._delegateTarget = detail;
+        this.setData({ stepTitle: t('delegate.unconfirmed'), stepContent: '' });
+        break;
       case 'error': {
         if (detail.hostId) this._delegateTarget = detail;
         const reason = LOCALIZED_ERRORS.includes(detail.code) ? t(`delegate.${detail.code}`)
